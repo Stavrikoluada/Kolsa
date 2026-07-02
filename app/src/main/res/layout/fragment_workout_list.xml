@@ -4,7 +4,8 @@
     android:layout_height="match_parent"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:orientation="vertical"
-    android:padding="16dp">
+    android:padding="16dp"
+    android:background="@android:color/white">
 
     <SearchView
         android:id="@+id/searchView"
@@ -25,28 +26,36 @@
             style="@style/Widget.MaterialComponents.Chip.Choice"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Тренировка" />
+            android:textColor="@color/black"
+            android:text="Тренировка"
+            app:chipBackgroundColor="@color/chip_selector" />
 
         <com.google.android.material.chip.Chip
             android:id="@+id/chipLive"
             style="@style/Widget.MaterialComponents.Chip.Choice"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Эфир" />
+            android:textColor="@color/black"
+            android:text="Эфир"
+            app:chipBackgroundColor="@color/chip_selector"/>
 
         <com.google.android.material.chip.Chip
             android:id="@+id/chipComplex"
             style="@style/Widget.MaterialComponents.Chip.Choice"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Комплекс" />
+            android:textColor="@color/black"
+            android:text="Комплекс"
+            app:chipBackgroundColor="@color/chip_selector"/>
 
         <com.google.android.material.chip.Chip
             android:id="@+id/chipAll"
             style="@style/Widget.MaterialComponents.Chip.Choice"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Все" />
+            android:textColor="@color/black"
+            android:text="Все"
+            app:chipBackgroundColor="@color/chip_selector"/>
 
     </com.google.android.material.chip.ChipGroup>
 

@@ -1,5 +1,6 @@
 package com.example.kolsa.presentation.ui.main
 
+import android.graphics.Color
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -46,6 +47,15 @@ class WorkoutListFragment : Fragment() {
         setupRecyclerView()
         setupSearchAndFilter()
         observeViewModel()
+        setColorBars()
+        binding.chipAll.isChecked = true
+    }
+
+    private fun setColorBars() {
+        requireActivity().window.apply {
+            statusBarColor = Color.WHITE
+            navigationBarColor = Color.WHITE
+        }
     }
 
     private fun setupRecyclerView() {

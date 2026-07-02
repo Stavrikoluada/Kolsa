@@ -1,5 +1,6 @@
 package com.example.kolsa.presentation.ui.player
 
+import android.graphics.Color
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -63,6 +64,14 @@ class PlayerFragment : Fragment() {
         initializePlayer()
         observeViewModel()
         setupCustomControls()
+        setColorBars()
+    }
+
+    private fun setColorBars() {
+        requireActivity().window.apply {
+            statusBarColor = Color.BLACK
+            navigationBarColor = Color.BLACK
+        }
     }
 
     private fun initializePlayer() {
@@ -102,13 +111,11 @@ class PlayerFragment : Fragment() {
     private fun setupCustomControls() {
         val rootView = binding.root
 
-        // Кнопка назад
         val backButton = rootView.findViewById<View>(R.id.backButton)
         backButton?.setOnClickListener {
             requireActivity().onBackPressedDispatcher.onBackPressed()
         }
 
-        // Кнопка скорости
         val speedButton = rootView.findViewById<TextView>(R.id.speedButton)
         speedButton?.setOnClickListener {
             val currentIndex = speedOptions.indexOf(currentSpeed)
@@ -124,36 +131,30 @@ class PlayerFragment : Fragment() {
             speedButton.text = "${currentSpeed}x"
         }
 
-        // Кнопка качества
         val qualityButton = rootView.findViewById<TextView>(R.id.qualityButton)
         qualityButton?.setOnClickListener { view ->
             showQualityMenu(view)
         }
 
-        // ✅ КНОПКА PLAY
         val playButton = rootView.findViewById<ImageView>(R.id.exo_play)
         playButton?.setOnClickListener {
             exoPlayer?.play()
             updatePlayPauseButtons()
         }
 
-        // ✅ КНОПКА PAUSE
         val pauseButton = rootView.findViewById<ImageView>(R.id.exo_pause)
         pauseButton?.setOnClickListener {
             exoPlayer?.pause()
             updatePlayPauseButtons()
         }
 
-        // Устанавливаем начальное состояние
         updatePlayPauseButtons()
 
-        // Клик по плееру
         binding.playerView.setOnClickListener {
             toggleControlsVisibility()
         }
     }
 
-    // ✅ ОБНОВЛЕНИЕ ВИДИМОСТИ КНОПОК PLAY/PAUSE
     private fun updatePlayPauseButtons() {
         val playButton = binding.root.findViewById<ImageView>(R.id.exo_play)
         val pauseButton = binding.root.findViewById<ImageView>(R.id.exo_pause)
@@ -365,7 +366,15 @@ class PlayerFragment : Fragment() {
     override fun onDestroyView() {
         super.onDestroyView()
         hideHandler.removeCallbacks(hideRunnable)
+        restoreWhiteBars()
         _binding = null
+    }
+
+    private fun restoreWhiteBars() {
+        requireActivity().window.apply {
+            statusBarColor = Color.WHITE
+            navigationBarColor = Color.WHITE
+        }
     }
 
     companion object {
